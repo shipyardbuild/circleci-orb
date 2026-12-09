@@ -83,7 +83,7 @@ fi
 # Download the orb's scripts from this release's tag, so each orb version runs
 # exactly the code it was released with. Bump ORB_VERSION with every release
 # (it must match the vX.Y.Z tag that publishes the orb).
-ORB_VERSION="3.6.6"
+ORB_VERSION="3.6.7"
 cd /tmp || exit
 
 wget -q -O "circleci-orb-${ORB_VERSION}.tar.gz" "https://github.com/shipyardbuild/circleci-orb/archive/refs/tags/v${ORB_VERSION}.tar.gz" || { echo "ERROR: could not download the orb scripts for v${ORB_VERSION}"; exit 1; }
