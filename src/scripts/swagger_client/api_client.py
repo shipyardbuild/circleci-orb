@@ -522,6 +522,11 @@ class ApiClient(object):
         if content_disposition:
             filename = re.search(r'filename=[\'"]?([^\'"\s]+)[\'"]?',
                                  content_disposition).group(1)
+            # Keep only the base name so a server-supplied filename such as
+            # "../../x" cannot write outside the temp folder.
+            filename = os.path.basename(filename.replace("\\", "/"))
+            if filename in ("", ".", ".."):
+                raise ValueError("invalid filename in Content-Disposition")
             path = os.path.join(os.path.dirname(path), filename)
 
         with open(path, "wb") as f:
